@@ -34,7 +34,7 @@ namespace Project.Tests.EditMode
 
             _bus = new EventBus();
             _inv = new InventoryService(10, _bus, null);
-            _service = new QuestService(_bus, _inv, questRegistry: null);
+            _service = new QuestService(_bus, _inv, registry: null);
         }
 
         [TearDown]

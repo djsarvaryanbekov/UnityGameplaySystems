@@ -77,7 +77,11 @@ namespace Project.Systems.Quest
 
         private void GrantRewards(QuestRuntime runtime)
         {
-            if (_inventory != null)
+            // Null-check Rewards: ScriptableObject.CreateInstance does not initialize serialized
+            // arrays the way editor-loaded assets do, so a freshly-created QuestData (or one
+            // authored without rewards) may have a null Rewards field. Defensive guard ensures
+            // GrantRewards never throws and MarkRewarded always runs.
+            if (_inventory != null && runtime.Definition.Rewards != null)
             {
                 foreach (var r in runtime.Definition.Rewards)
                     if (r.Item != null) _inventory.TryAdd(r.Item, r.Amount);
